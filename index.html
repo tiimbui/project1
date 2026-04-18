@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 4.1 – Draw SVGs | COS30045</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Exercise 4.1 – Draw SVGs</h1>
+    <p class="subtitle">COS30045 Data Visualisation &mdash; SVG House &amp; Garden</p>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         SECTION 1: THE SVG DRAWING
+         Purpose: Demonstrate all required SVG features
+         ============================================================ -->
+    <section class="drawing-section">
+      <h2>SVG Drawing: House &amp; Garden</h2>
+
+      <!--
+        SVG COORDINATE SYSTEM NOTE:
+        - Origin (0, 0) is the TOP-LEFT corner
+        - x increases going RIGHT
+        - y increases going DOWN
+        - viewBox="0 0 800 500" means: start at (0,0), width=800, height=500
+      -->
+      <svg
+        id="main-drawing"
+        viewBox="0 0 800 500"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="SVG house and garden scene"
+        role="img"
+      >
+
+        <!-- ═══════════════════════════════════════════
+             FEATURE 5: STYLING — defined in <defs>
+             Using inline style attributes throughout
+             ═══════════════════════════════════════════ -->
+        <defs>
+          <!-- Sky gradient: top blue to lighter blue -->
+          <linearGradient id="skyGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#5ba4cf" />
+            <stop offset="100%" stop-color="#c9e8f7" />
+          </linearGradient>
+
+          <!-- Grass gradient: bright green top, darker bottom -->
+          <linearGradient id="grassGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#5cb85c" />
+            <stop offset="100%" stop-color="#3a7d3a" />
+          </linearGradient>
+
+          <!-- Window glass: light blue tint -->
+          <linearGradient id="windowGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%"   stop-color="#ddf0fb" />
+            <stop offset="100%" stop-color="#a8d8f0" />
+          </linearGradient>
+        </defs>
+
+        <!-- ═══════════════════════════════════════════
+             FEATURE 1: SHAPES — rect (background sky)
+             rect: x=0, y=0, width=800, height=360
+             ═══════════════════════════════════════════ -->
+        <!-- Sky background -->
+        <rect
+          x="0" y="0"
+          width="800" height="360"
+          fill="url(#skyGradient)"
+        />
+
+        <!-- Ground / grass -->
+        <!-- SHAPE: rect — x=0, y=340, width=800, height=160 -->
+        <rect
+          x="0" y="340"
+          width="800" height="160"
+          fill="url(#grassGradient)"
+        />
+
+        <!-- ═══════════════════════════════════════════
+             FEATURE 1: SHAPES — circle (sun)
+             circle: cx=700, cy=75, r=50
+             ═══════════════════════════════════════════ -->
+        <!-- Sun -->
+        <circle
+          cx="700" cy="75" r="50"
+          fill="#FFD700"
+          stroke="#F5A623"
+          stroke-width="3"
+        />
+
+        <!-- Sun rays using LINE elements -->
+        <!-- SHAPE: line — each ray is x1,y1 to x2,y2 -->
+        <g id="sunRays" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round">
+          <line x1="700" y1="15"  x2="700" y2="5"   />
+          <line x1="700" y1="135" x2="700" y2="145"  />
+          <line x1="640" y1="75"  x2="630" y2="75"   />
+          <line x1="760" y1="75"  x2="770" y2="75"   />
+          <line x1="657" y1="32"  x2="650" y2="25"   />
+          <line x1="743" y1="118" x2="750" y2="125"  />
+          <line x1="743" y1="32"  x2="750" y2="25"   />
+          <line x1="657" y1="118" x2="650" y2="125"  />
+        </g>
+
+        <!-- ═══════════════════════════════════════════
+             FEATURE 1: SHAPES — ellipse (clouds)
+             ellipse: cx, cy, rx (x-radius), ry (y-radius)
+             ═══════════════════════════════════════════ -->
+        <!-- Cloud group — FEATURE 4: GROUPING -->
+        <g id="cloud1">
+          <ellipse cx="140" cy="90"  rx="55" ry="30" fill="white" opacity="0.95" />
+          <ellipse cx="180" cy="78"  rx="42" ry="28" fill="white" opacity="0.95" />
+          <ellipse cx="215" cy="92"  rx="38" ry="24" fill="white" opacity="0.95" />
+          <ellipse cx="118" cy="98"  rx="30" ry="20" fill="white" opacity="0.95" />
+        </g>
+
+        <!-- Second smaller cloud -->
+        <g id="cloud2" opacity="0.85">
+          <ellipse cx="420" cy="60"  rx="40" ry="22" fill="white" />
+          <ellipse cx="453" cy="52"  rx="32" ry="20" fill="white" />
+          <ellipse cx="480" cy="62"  rx="28" ry="18" fill="white" />
+        </g>
+
+        <!-- ═══════════════════════════════════════════
+             FEATURE 2: PATH — garden path (bezier curve)
+             M = move to start point
+             C = cubic bezier curve (control1, control2, end)
+             ═══════════════════════════════════════════ -->
+        <!-- Garden path — stone walkway to front door -->
+        <!-- Outer edge of path (wider stroke) -->
+        <path
+          d="M 380 500 C 370 470, 355 440, 360 400 C 363 385, 370 375, 378 368"
+          fill="none"
+          stroke="#b09060"
+          stroke-width="30"
+          stroke-linecap="round"
+        />
+        <!-- Inner lighter stripe on path -->
+        <path
+          d="M 380 500 C 370 470, 355 440, 360 400 C 363 385, 370 375, 378 368"
+          fill="none"
+          stroke="#d4b882"
+          stroke-width="20"
+          stroke-linecap="round"
+        />
+        <!-- Path centre dashes for visual detail -->
+        <path
+          d="M 380 500 C 370 470, 355 440, 360 400 C 363 385, 370 375, 378 368"
+          fill="none"
+          stroke="#c4a872"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-dasharray="12 10"
+        />
+
+        <!-- ═══════════════════════════════════════════
+             FEATURE 4: GROUPING + TRANSFORMS — tree
+             transform="translate(x, y)" moves the group
+             ═══════════════════════════════════════════ -->
+        <!-- Tree — grouped and positioned via translate -->
+        <g id="tree" transform="translate(100, 180)">
+          <!-- Trunk: rect -->
+          <rect
+            x="-12" y="100"
+            width="24" height="90"
+            fill="#6B3A1F"
+            stroke="#4a2800"
+            stroke-width="1.5"
+            rx="4"
+          />
+          <!-- Foliage layers: circles stacked for depth -->
+          <circle cx="0"   cy="100" r="55" fill="#1e7a1e" stroke="#155a15" stroke-width="1.5" />
+          <circle cx="-22" cy="72"  r="40" fill="#228B22" stroke="#155a15" stroke-width="1" />
+          <circle cx="24"  cy="68"  r="37" fill="#2a9d2a" stroke="#1c6b1c" stroke-width="1" />
+          <!-- Apples: small red circles on tree -->
+          <circle cx="-8"  cy="95"  r="6.5" fill="#cc2200" stroke="#991100" stroke-width="1" />
+          <circle cx="20"  cy="82"  r="5.5" fill="#dd3311" stroke="#991100" stroke-width="1" />
+          <circle cx="3"   cy="75"  r="5"   fill="#bb1100" stroke="#881000" stroke-width="1" />
+        </g>
+
+        <!-- Small bush (right side) — grouped -->
+        <g id="bush" transform="translate(620, 330)">
+          <ellipse cx="0"   cy="22" rx="30" ry="22" fill="#2e7d32" stroke="#1b5e20" stroke-width="1.5" />
+          <ellipse cx="24"  cy="28" rx="24" ry="17" fill="#388e3c" stroke="#2e7d32" stroke-width="1" />
+          <ellipse cx="-20" cy="27" rx="22" ry="16" fill="#43a047" stroke="#2e7d32" stroke-width="1" />
+        </g>
+
+        <!-- ═══════════════════════════════════════════
+             FEATURE 4: GROUPING + TRANSFORMS — house
+             The entire house is a <g> with translate
+             All child coordinates are RELATIVE to (200,80)
+             ═══════════════════════════════════════════ -->
+        <g id="house" transform="translate(200, 80)">
+
+          <!-- House main body: rect
+               Absolute position: (200+0, 80+140) = (200, 220)
+               Width=260, Height=220 -->
+          <rect
+            x="0" y="140"
+            width="260" height="220"
+            fill="#c0784a"
+            stroke="#8b4513"
+            stroke-width="2"
+          />
+
+          <!-- Roof: polygon — points are relative to group origin
+               Peak at (130, 0), left edge (-20, 150), right edge (280, 150) -->
+          <polygon
+            points="130,0 -20,150 280,150"
+            fill="#8B2500"
+            stroke="#5c1800"
+            stroke-width="2"
+          />
+
+          <!-- ═══════════════════════════════════════════
+               FEATURE 4: TRANSFORM — chimney uses rotate
+               translate moves it, rotate(-3) tilts it slightly
+               ═══════════════════════════════════════════ -->
+          <g id="chimney" transform="translate(185, 15) rotate(-3)">
+            <rect
+              x="0" y="0"
+              width="32" height="75"
+              fill="#9b4b1a"
+              stroke="#6b3010"
+              stroke-width="1.5"
+            />
+            <!-- Chimney cap -->
+            <rect
+              x="-6" y="-7"
+              width="44" height="12"
+              fill="#7a3a14"
+              stroke="#5c1800"
+              stroke-width="1"
+              rx="2"
+            />
+            <!-- Smoke puffs: ellipses with low opacity (STYLING: opacity) -->
+            <ellipse cx="16" cy="-22" rx="9"  ry="6"  fill="#bbb" opacity="0.55" />
+            <ellipse cx="11" cy="-38" rx="11" ry="7"  fill="#ccc" opacity="0.38" />
+            <ellipse cx="17" cy="-54" rx="13" ry="8"  fill="#ddd" opacity="0.22" />
+          </g>
+
+          <!-- Front door -->
+          <!-- FEATURE 2: PATH — arched door top using arc command
+               A rx ry x-rotation large-arc-flag sweep-flag x y -->
+          <path
+            d="M 105 360 L 105 250 A 25 25 0 0 1 155 250 L 155 360 Z"
+            fill="#4a2800"
+            stroke="#2a1600"
+            stroke-width="1.5"
+          />
+          <!-- Door knob: small circle -->
+          <circle
+            cx="148" cy="310" r="5"
+            fill="#FFD700"
+            stroke="#b8860b"
+            stroke-width="1.2"
+          />
+          <!-- Door panel detail: rect -->
+          <rect
+            x="112" y="268"
+            width="34" height="22"
+            fill="none"
+            stroke="#6b3a10"
+            stroke-width="1.2"
+            rx="2"
+          />
+          <rect
+            x="112" y="300"
+            width="34" height="22"
+            fill="none"
+            stroke="#6b3a10"
+            stroke-width="1.2"
+            rx="2"
+          />
+
+          <!-- ═══════════════════════════════════════════
+               FEATURE 4: GROUPING — windows grouped together
+               Applying shared style to the group
+               ═══════════════════════════════════════════ -->
+          <g id="windows" stroke="#4a2800" stroke-width="1.8">
+
+            <!-- Left window frame -->
+            <rect
+              x="18" y="185"
+              width="58" height="52"
+              fill="url(#windowGlass)"
+              rx="2"
+            />
+            <!-- Window cross bars: lines -->
+            <line x1="47"  y1="185" x2="47"  y2="237" />
+            <line x1="18"  y1="211" x2="76"  y2="211" />
+            <!-- Window sill -->
+            <rect x="14"  y="237" width="66" height="7" fill="#8b4513" rx="1" />
+
+            <!-- Right window frame -->
+            <rect
+              x="184" y="185"
+              width="58" height="52"
+              fill="url(#windowGlass)"
+              rx="2"
+            />
+            <line x1="213" y1="185" x2="213" y2="237" />
+            <line x1="184" y1="211" x2="242" y2="211" />
+            <rect x="180" y="237" width="66" height="7" fill="#8b4513" rx="1" />
+
+          </g>
+          <!-- END windows group -->
+
+          <!-- ═══════════════════════════════════════════
+               FEATURE 3: TEXT — house label
+               font-family, font-size, text-anchor = styling
+               ═══════════════════════════════════════════ -->
+          <text
+            x="130" y="-14"
+            text-anchor="middle"
+            font-family="Georgia, serif"
+            font-size="16"
+            font-weight="bold"
+            fill="#5c1800"
+            letter-spacing="2"
+          >
+            MY HOUSE
+          </text>
+
+        </g>
+        <!-- END house group -->
+
+        <!-- ═══════════════════════════════════════════
+             FEATURE 2: PATH — bird wings (quadratic bezier)
+             Q cx cy x y = quadratic bezier to (x,y) 
+             via control point (cx, cy)
+             ═══════════════════════════════════════════ -->
+        <!-- Bird 1 -->
+        <g id="bird1" transform="translate(490, 55)">
+          <path d="M 0,0 Q -14,-11 -28,-4" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M 0,0 Q  14,-11  28,-4" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+
+        <!-- Bird 2 — FEATURE 4: TRANSFORM — scale makes it smaller -->
+        <g id="bird2" transform="translate(545, 42) scale(0.8)">
+          <path d="M 0,0 Q -14,-11 -28,-4" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M 0,0 Q  14,-11  28,-4" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+
+        <!-- ═══════════════════════════════════════════
+             FEATURE 1: SHAPES — fence (repeated rects + lines)
+             ═══════════════════════════════════════════ -->
+        <!-- Fence — right side -->
+        <g id="fence" fill="#f5deb3" stroke="#c4a35a" stroke-width="1">
+          <!-- Horizontal rails -->
+          <rect x="490" y="352" width="290" height="8"  rx="2" />
+          <rect x="490" y="378" width="290" height="8"  rx="2" />
+          <!-- Fence pickets: repeated rect shapes -->
+          <rect x="490" y="338" width="13" height="60" rx="3" />
+          <rect x="514" y="338" width="13" height="60" rx="3" />
+          <rect x="538" y="338" width="13" height="60" rx="3" />
+          <rect x="562" y="338" width="13" height="60" rx="3" />
+          <rect x="586" y="338" width="13" height="60" rx="3" />
+          <rect x="610" y="338" width="13" height="60" rx="3" />
+          <rect x="634" y="338" width="13" height="60" rx="3" />
+          <rect x="658" y="338" width="13" height="60" rx="3" />
+          <rect x="682" y="338" width="13" height="60" rx="3" />
+          <rect x="706" y="338" width="13" height="60" rx="3" />
+          <rect x="730" y="338" width="13" height="60" rx="3" />
+          <rect x="754" y="338" width="13" height="60" rx="3" />
+          <rect x="767" y="338" width="13" height="60" rx="3" />
+        </g>
+
+        <!-- ═══════════════════════════════════════════
+             FLOWERS: ellipses + circles + lines
+             Demonstrates: shapes + grouping + transforms
+             ═══════════════════════════════════════════ -->
+        <g id="flowerBed" transform="translate(540, 300)">
+          <!-- Stems: lines -->
+          <line x1="0"  y1="60" x2="0"  y2="18" stroke="#2e7d32" stroke-width="2.5" />
+          <line x1="28" y1="60" x2="28" y2="12" stroke="#2e7d32" stroke-width="2.5" />
+          <line x1="56" y1="60" x2="56" y2="20" stroke="#2e7d32" stroke-width="2.5" />
+
+          <!-- Leaves: ellipses with rotation transform -->
+          <ellipse cx="0"  cy="38" rx="13" ry="5" fill="#4caf50" transform="rotate(-35, 0, 38)" />
+          <ellipse cx="28" cy="35" rx="13" ry="5" fill="#4caf50" transform="rotate(30, 28, 35)" />
+          <ellipse cx="56" cy="40" rx="13" ry="5" fill="#4caf50" transform="rotate(-25, 56, 40)" />
+
+          <!-- Flower 1: pink -->
+          <circle cx="0"  cy="14" r="13" fill="#ff69b4" stroke="#c2185b" stroke-width="1.5" />
+          <circle cx="0"  cy="14" r="5"  fill="#FFD700" />
+
+          <!-- Flower 2: red -->
+          <circle cx="28" cy="8"  r="13" fill="#ff4500" stroke="#b71c1c" stroke-width="1.5" />
+          <circle cx="28" cy="8"  r="5"  fill="#FFD700" />
+
+          <!-- Flower 3: purple -->
+          <circle cx="56" cy="16" r="12" fill="#9c27b0" stroke="#6a1b9a" stroke-width="1.5" />
+          <circle cx="56" cy="16" r="4.5" fill="#FFD700" />
+        </g>
+
+        <!-- ═══════════════════════════════════════════
+             FEATURE 3: TEXT — garden sign label
+             Uses text element with styling attributes
+             ═══════════════════════════════════════════ -->
+        <!-- Garden sign post: rect + line -->
+        <g id="gardenSign" transform="translate(660, 260)">
+          <!-- Post -->
+          <line x1="0" y1="0" x2="0" y2="80" stroke="#8b4513" stroke-width="4" stroke-linecap="round" />
+          <!-- Sign board -->
+          <rect x="-38" y="-28" width="76" height="34" fill="#f5deb3" stroke="#8b4513" stroke-width="1.5" rx="4" />
+          <!-- Sign text -->
+          <text
+            x="0" y="-6"
+            text-anchor="middle"
+            font-family="Georgia, serif"
+            font-size="11"
+            font-weight="bold"
+            fill="#5c2a00"
+          >
+            Welcome
+          </text>
+          <text
+            x="0" y="8"
+            text-anchor="middle"
+            font-family="Georgia, serif"
+            font-size="9"
+            fill="#7a3a00"
+          >
+            to my garden
+          </text>
+        </g>
+
+      </svg>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 2: SCREENSHOT ANNOTATIONS
+         Required by Exercise 4.1 — show coordinate points
+         ============================================================ -->
+    <section class="annotation-section">
+      <h2>Step 2 – Coordinate System Annotations</h2>
+      <p>
+        The SVG coordinate system places the <strong>origin (0, 0) at the top-left</strong> corner.
+        The x-axis increases to the right and the y-axis increases downward.
+        Below are annotated examples from the drawing code above.
+      </p>
+
+      <!-- Annotated coordinate diagram -->
+      <svg
+        id="coord-diagram"
+        viewBox="0 0 720 300"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="SVG coordinate system annotation diagram"
+        role="img"
+        class="annotation-svg"
+      >
+        <!-- Axes -->
+        <line x1="40" y1="40" x2="40"  y2="260" stroke="#333" stroke-width="1.5" marker-end="url(#arrowDown)" />
+        <line x1="40" y1="40" x2="400" y2="40"  stroke="#333" stroke-width="1.5" marker-end="url(#arrowRight)" />
+
+        <defs>
+          <marker id="arrowRight" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#333" />
+          </marker>
+          <marker id="arrowDown" markerWidth="8" markerHeight="8" refX="3" refY="6" orient="auto">
+            <path d="M0,0 L6,0 L3,6 Z" fill="#333" />
+          </marker>
+        </defs>
+
+        <!-- Axis labels -->
+        <text x="410" y="44"  font-size="13" fill="#333" font-family="monospace">x →</text>
+        <text x="18"  y="275" font-size="13" fill="#333" font-family="monospace">y ↓</text>
+        <text x="28"  y="36"  font-size="11" fill="#e74c3c" font-family="monospace">(0,0)</text>
+
+        <!-- Example: rect for house body -->
+        <rect x="80"  y="70" width="130" height="100" fill="#c0784a" stroke="#8b4513" stroke-width="1.5" rx="2" />
+        <text x="80"  y="64" font-size="10" fill="#8b4513" font-family="monospace">rect x=80, y=70</text>
+        <!-- coordinate dots -->
+        <circle cx="80"  cy="70"  r="4" fill="#e74c3c" />
+        <circle cx="210" cy="70"  r="4" fill="#e74c3c" />
+        <circle cx="80"  cy="170" r="4" fill="#e74c3c" />
+        <circle cx="210" cy="170" r="4" fill="#e74c3c" />
+        <!-- label corners -->
+        <text x="58" y="70"  font-size="9" fill="#e74c3c" font-family="monospace">(80,70)</text>
+        <text x="212" y="70" font-size="9" fill="#e74c3c" font-family="monospace">(210,70)</text>
+        <text x="56" y="174" font-size="9" fill="#e74c3c" font-family="monospace">(80,170)</text>
+        <text x="212" y="174" font-size="9" fill="#e74c3c" font-family="monospace">(210,170)</text>
+
+        <!-- Example: circle for sun -->
+        <circle cx="330" cy="115" r="45" fill="#FFD700" stroke="#f5a623" stroke-width="2" />
+        <!-- Centre point -->
+        <circle cx="330" cy="115" r="3" fill="#e74c3c" />
+        <!-- Radius annotation -->
+        <line x1="330" y1="115" x2="375" y2="115" stroke="#e74c3c" stroke-width="1" stroke-dasharray="4 3" />
+        <text x="344" y="111" font-size="9" fill="#e74c3c" font-family="monospace">r=45</text>
+        <text x="306" y="176" font-size="10" fill="#8b4513" font-family="monospace">circle cx=330, cy=115</text>
+
+        <!-- Dashed grid lines -->
+        <line x1="80"  y1="40" x2="80"  y2="260" stroke="#ccc" stroke-width="0.8" stroke-dasharray="4 4" />
+        <line x1="210" y1="40" x2="210" y2="260" stroke="#ccc" stroke-width="0.8" stroke-dasharray="4 4" />
+        <line x1="40"  y1="70" x2="420" y2="70"  stroke="#ccc" stroke-width="0.8" stroke-dasharray="4 4" />
+        <line x1="40"  y1="170" x2="420" y2="170" stroke="#ccc" stroke-width="0.8" stroke-dasharray="4 4" />
+
+        <!-- Legend -->
+        <circle cx="450" cy="70" r="5" fill="#e74c3c" />
+        <text x="462" y="74" font-size="11" fill="#333" font-family="monospace">coordinate point</text>
+        <line x1="448" y1="92" x2="468" y2="92" stroke="#e74c3c" stroke-width="1" stroke-dasharray="4 3" />
+        <text x="474" y="96" font-size="11" fill="#333" font-family="monospace">dimension annotation</text>
+        <line x1="448" y1="114" x2="468" y2="114" stroke="#ccc" stroke-width="1" stroke-dasharray="4 3" />
+        <text x="474" y="118" font-size="11" fill="#333" font-family="monospace">grid reference</text>
+      </svg>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 3: FEATURE REFERENCE TABLE
+         Shows each SVG feature used and where it appears
+         ============================================================ -->
+    <section class="feature-section">
+      <h2>Step 3 – SVG Features Reference</h2>
+      <p>Each required SVG feature from Exercise 4.1, with the element name, attributes used, and where it appears in the drawing.</p>
+
+      <table class="feature-table">
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>SVG Element</th>
+            <th>Key Attributes</th>
+            <th>Where in Drawing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-shapes">1. Shapes</span></td>
+            <td><code>&lt;rect&gt;</code></td>
+            <td><code>x, y, width, height, rx</code></td>
+            <td>Sky, ground, house walls, windows, fence</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-shapes">1. Shapes</span></td>
+            <td><code>&lt;circle&gt;</code></td>
+            <td><code>cx, cy, r</code></td>
+            <td>Sun, tree foliage, apples, flower centres, door knob</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-shapes">1. Shapes</span></td>
+            <td><code>&lt;ellipse&gt;</code></td>
+            <td><code>cx, cy, rx, ry</code></td>
+            <td>Clouds, bush, flower leaves</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-shapes">1. Shapes</span></td>
+            <td><code>&lt;line&gt;</code></td>
+            <td><code>x1, y1, x2, y2</code></td>
+            <td>Sun rays, window cross-bars, fence rails, flower stems</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-shapes">1. Shapes</span></td>
+            <td><code>&lt;polygon&gt;</code></td>
+            <td><code>points</code></td>
+            <td>House roof (triangle)</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-path">2. Paths</span></td>
+            <td><code>&lt;path&gt;</code></td>
+            <td><code>d="M C Z"</code> (cubic bezier)</td>
+            <td>Garden walkway (curved path)</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-path">2. Paths</span></td>
+            <td><code>&lt;path&gt;</code></td>
+            <td><code>d="M L A Z"</code> (arc)</td>
+            <td>Arched front door top</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-path">2. Paths</span></td>
+            <td><code>&lt;path&gt;</code></td>
+            <td><code>d="M Q"</code> (quadratic bezier)</td>
+            <td>Bird wings</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-text">3. Text</span></td>
+            <td><code>&lt;text&gt;</code></td>
+            <td><code>x, y, text-anchor, font-family, font-size, fill</code></td>
+            <td>"MY HOUSE" label above roof</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-text">3. Text</span></td>
+            <td><code>&lt;text&gt;</code></td>
+            <td><code>text-anchor="middle", letter-spacing</code></td>
+            <td>"Welcome / to my garden" sign</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-group">4. Grouping</span></td>
+            <td><code>&lt;g id="house"&gt;</code></td>
+            <td><code>transform="translate(200,80)"</code></td>
+            <td>Entire house group moved as one unit</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-group">4. Transforms</span></td>
+            <td><code>&lt;g id="chimney"&gt;</code></td>
+            <td><code>transform="translate(185,15) rotate(-3)"</code></td>
+            <td>Chimney tilted with rotate()</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-group">4. Transforms</span></td>
+            <td><code>&lt;g id="bird2"&gt;</code></td>
+            <td><code>transform="scale(0.8)"</code></td>
+            <td>Second bird scaled smaller</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-group">4. Transforms</span></td>
+            <td><code>&lt;ellipse&gt;</code> (leaves)</td>
+            <td><code>transform="rotate(-35, cx, cy)"</code></td>
+            <td>Flower leaves rotated at anchor point</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-style">5. Styling</span></td>
+            <td>All elements</td>
+            <td><code>fill, stroke, stroke-width, opacity</code></td>
+            <td>Colours throughout the drawing</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-style">5. Styling</span></td>
+            <td><code>&lt;linearGradient&gt;</code></td>
+            <td><code>stop offset, stop-color</code></td>
+            <td>Sky, grass, window glass gradients</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-style">5. Styling</span></td>
+            <td><code>&lt;path&gt;</code> (path)</td>
+            <td><code>stroke-dasharray, stroke-linecap</code></td>
+            <td>Garden path dashed centre line</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 4: DOM VIEW INSTRUCTIONS
+         Step 5 — View the DOM in browser DevTools
+         ============================================================ -->
+    <section class="dom-section">
+      <h2>Step 5 – DOM Structure</h2>
+      <p>
+        Open this page in your browser, press <kbd>F12</kbd> to open Developer Tools,
+        then click the <strong>Elements</strong> tab.
+        Expand the <code>&lt;svg id="main-drawing"&gt;</code> node to see the full SVG DOM tree below.
+      </p>
+
+      <!-- DOM tree preview (text representation) -->
+      <pre class="dom-preview"><code>&lt;svg id="main-drawing" viewBox="0 0 800 500"&gt;
+  &lt;defs&gt;
+    &lt;linearGradient id="skyGradient" /&gt;
+    &lt;linearGradient id="grassGradient" /&gt;
+    &lt;linearGradient id="windowGlass" /&gt;
+  &lt;/defs&gt;
+
+  &lt;rect ...&gt;                          &lt;!-- sky background --&gt;
+  &lt;rect ...&gt;                          &lt;!-- grass ground --&gt;
+  &lt;circle cx="700" cy="75" r="50"&gt;   &lt;!-- sun --&gt;
+  &lt;g id="sunRays"&gt; ... &lt;/g&gt;           &lt;!-- 8 x &lt;line&gt; --&gt;
+  &lt;g id="cloud1"&gt; ... &lt;/g&gt;            &lt;!-- 4 x &lt;ellipse&gt; --&gt;
+  &lt;g id="cloud2"&gt; ... &lt;/g&gt;            &lt;!-- 3 x &lt;ellipse&gt; --&gt;
+  &lt;path d="M 380 500 C ..."&gt;          &lt;!-- garden path --&gt;
+
+  &lt;g id="tree" transform="translate(100,180)"&gt;
+    &lt;rect .../&gt;                        &lt;!-- trunk --&gt;
+    &lt;circle .../&gt;                      &lt;!-- foliage x3 --&gt;
+    &lt;circle .../&gt;                      &lt;!-- apples x3 --&gt;
+  &lt;/g&gt;
+
+  &lt;g id="house" transform="translate(200,80)"&gt;
+    &lt;rect .../&gt;                        &lt;!-- house body --&gt;
+    &lt;polygon points="130,0 ..."&gt;       &lt;!-- roof --&gt;
+    &lt;g id="chimney" transform="translate(185,15) rotate(-3)"&gt;
+      &lt;rect .../&gt;                      &lt;!-- chimney body --&gt;
+      &lt;ellipse .../&gt;                   &lt;!-- smoke x3 --&gt;
+    &lt;/g&gt;
+    &lt;path d="M 105 360 L ..."&gt;         &lt;!-- arched door --&gt;
+    &lt;g id="windows"&gt;
+      &lt;rect .../&gt;                      &lt;!-- left window --&gt;
+      &lt;rect .../&gt;                      &lt;!-- right window --&gt;
+    &lt;/g&gt;
+    &lt;text&gt;MY HOUSE&lt;/text&gt;
+  &lt;/g&gt;
+
+  &lt;g id="flowerBed"&gt; ... &lt;/g&gt;
+  &lt;g id="fence"&gt; ... &lt;/g&gt;
+  &lt;g id="gardenSign"&gt; ... &lt;/g&gt;
+&lt;/svg&gt;</code></pre>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>COS30045 Data Visualisation &mdash; Exercise 4.1 &mdash; SVG House &amp; Garden</p>
+    <p class="note">Note: Initial SVG structure generated with assistance from GitHub Copilot. All shapes subsequently customised, annotated, and extended.</p>
+  </footer>
+
+</body>
+</html>
